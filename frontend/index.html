@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Abarrotes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #E61919;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(230,25,25,0.3);
+        }
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #E61919;
+        }
+        .filtros {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            font-size: 16px;
+        }
+        .categorias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cat-btn {
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #E61919;
+            background: white;
+            color: #E61919;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .cat-btn.activa {
+            background: #E61919;
+            color: white;
+        }
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .producto-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .producto-card:hover {
+            transform: translateY(-4px);
+        }
+        .producto-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        .producto-nombre {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .producto-categoria {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+        .producto-precio {
+            font-size: 22px;
+            font-weight: bold;
+            color: #E61919;
+        }
+        .producto-stock {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .stock-bajo {
+            color: #E61919;
+        }
+        .acciones {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        button {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn-venta {
+            background: #E61919;
+            color: white;
+        }
+        .btn-stock {
+            background: #2D3436;
+            color: white;
+        }
+        .btn-carrito {
+            background: #E61919;
+            color: white;
+        }
+        .carrito {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hidden {
+            display: none;
+        }
+        .mensaje-error {
+            background: #ffe6e6;
+            border-left: 4px solid #E61919;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .carrito-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-carrito-cantidad {
+            background: #f0f0f0;
+            padding: 4px 10px;
+            margin: 0 3px;
+        }
+        .btn-eliminar-carrito {
+            background: none;
+            color: #E61919;
+            padding: 4px 8px;
+        }
+        .carrito-total {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        .btn-flotante-carrito {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #E61919;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏪 Inventario Abarrotes</h1>
+        <p>Gestión de productos, ventas y control de stock</p>
+    </div>
+
+    <div class="stats" id="stats">
+        <div class="stat-card"><h3>Total Productos</h3><div class="number" id="totalProductos">0</div></div>
+        <div class="stat-card"><h3>Stock Total</h3><div class="number" id="stockTotal">0</div></div>
+        <div class="stat-card"><h3>Ingresos Hoy</h3><div class="number" id="ingresosHoy">$0</div></div>
+        <div class="stat-card"><h3>Alertas Stock</h3><div class="number" id="alertasStock">0</div></div>
+    </div>
+
+    <div class="filtros">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar producto...">
+        </div>
+        <div class="categorias" id="categoriasContainer"></div>
+    </div>
+
+    <div id="productosGrid" class="productos-grid"></div>
+
+    <div id="carritoPanel" class="carrito hidden">
+        <h2>🛒 Carrito de compras</h2>
+        <div id="carritoItems"></div>
+        <div class="carrito-total">
+            <strong>Total: $<span id="carritoTotal">0</span></strong>
+            <button id="confirmarVentaBtn" style="background:#E61919; color:white; margin-left:15px;">Confirmar Venta</button>
+            <button id="cerrarCarritoBtn" style="background:#ccc;">Cerrar</button>
+        </div>
+    </div>
+
+    <button id="verCarritoBtn" class="btn-flotante-carrito">🛒 Ver Carrito (<span id="carritoCount">0</span>)</button>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // CONFIGURACIÓN: Cambia esta URL cuando uses ngrok
+    // --------------------------------------------------------------
+    let API_URL = 'http://127.0.0.1:8000';   // ← cámbiala a la URL pública de ngrok del backend cuando compartas
+
+    let productos = [];
+    let carrito = [];
+    let categoriaSeleccionada = "Todas";
+    let busquedaTexto = "";
+
+    // Elementos DOM
+    const productosGrid = document.getElementById('productosGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoriasContainer = document.getElementById('categoriasContainer');
+    const carritoPanel = document.getElementById('carritoPanel');
+    const carritoItemsDiv = document.getElementById('carritoItems');
+    const carritoTotalSpan = document.getElementById('carritoTotal');
+    const carritoCountSpan = document.getElementById('carritoCount');
+    const verCarritoBtn = document.getElementById('verCarritoBtn');
+    const cerrarCarritoBtn = document.getElementById('cerrarCarritoBtn');
+    const confirmarVentaBtn = document.getElementById('confirmarVentaBtn');
+    const totalProductosSpan = document.getElementById('totalProductos');
+    const stockTotalSpan = document.getElementById('stockTotal');
+    const ingresosHoySpan = document.getElementById('ingresosHoy');
+    const alertasStockSpan = document.getElementById('alertasStock');
+
+    // --------------------------------------------------------------
+    // Cargar productos con filtros (búsqueda y categoría)
+    // --------------------------------------------------------------
+    async function cargarProductos() {
+        try {
+            const params = new URLSearchParams();
+            if (busquedaTexto) params.append('search', busquedaTexto);
+            if (categoriaSeleccionada !== 'Todas') params.append('categoria', categoriaSeleccionada);
+            const url = `${API_URL}/productos${params.toString() ? '?' + params.toString() : ''}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('Error al cargar productos');
+            productos = await res.json();
+            renderizarProductos();
+            renderizarCategorias();
+        } catch (err) {
+            console.error(err);
+            productosGrid.innerHTML = '<div class="mensaje-error">❌ Error de conexión. Verifica que el backend esté corriendo y que la URL_API sea correcta.</div>';
+        }
+    }
+
+    // --------------------------------------------------------------
+    // Cargar datos del dashboard
+    // --------------------------------------------------------------
+    async function cargarDashboard() {
+        try {
+            const res = await fetch(`${API_URL}/dashboard/resumen`);
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            totalProductosSpan.textContent = data.total_productos;
+            stockTotalSpan.textContent = data.stock_total;
+            ingresosHoySpan.textContent = `$${data.ingresos_hoy.toFixed(2)}`;
+            alertasStockSpan.textContent = data.productos_bajo_stock.length;
+        } catch (err) {
+            console.error('Error cargando dashboard');
+        }
+    }
+
+    // --------------------------------------------------------------
+    // Renderizar botones de categorías
+    // --------------------------------------------------------------
+    function renderizarCategorias() {
+        const categoriasSet = new Set(productos.map(p => p.categoria));
+        const categorias = ['Todas', ...Array.from(categoriasSet).sort()];
+        categoriasContainer.innerHTML = categorias.map(cat => `
+            <button class="cat-btn ${cat === categoriaSeleccionada ? 'activa' : ''}" data-categoria="${cat}">${cat}</button>
+        `).join('');
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoriaSeleccionada = btn.dataset.categoria;
+                cargarProductos();
+            });
+        });
+    }
+
+    // --------------------------------------------------------------
+    // Renderizar tarjetas de productos
+    // --------------------------------------------------------------
+    function renderizarProductos() {
+        if (productos.length === 0) {
+            productosGrid.innerHTML = '<div class="mensaje-error">No hay productos con esos filtros.</div>';
+            return;
+        }
+        productosGrid.innerHTML = productos.map(p => `
+            <div class="producto-card" data-id="${p.id}">
+                <div class="producto-header">
+                    <div>
+                        <div class="producto-nombre">${escapeHtml(p.nombre)}</div>
+                        <div class="producto-categoria">${escapeHtml(p.categoria)} · ${p.id}</div>
+                    </div>
+                    <div class="producto-precio">$${p.precio.toFixed(2)}</div>
+                </div>
+                <div>
+                    <span class="producto-stock ${p.stock < 10 ? 'stock-bajo' : ''}">${p.stock}</span>
+                    <span> uds</span>
+                    ${p.stock < 10 ? '<span style="color:#E61919; font-size:12px; margin-left:8px;">⚠️ Bajo stock</span>' : ''}
+                </div>
+                <div class="acciones">
+                    <button class="btn-venta" data-id="${p.id}" data-nombre="${escapeHtml(p.nombre)}" data-precio="${p.precio}">🛒 Vender 1</button>
+                    <button class="btn-stock" data-id="${p.id}" data-cambio="1">➕ Stock +1</button>
+                    <button class="btn-carrito-agregar" data-id="${p.id}" data-nombre="${escapeHtml(p.nombre)}" data-precio="${p.precio}">➕ Carrito</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Eventos para botones Vender y Stock
+        document.querySelectorAll('.btn-venta').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = btn.dataset.id;
+                await ajustarStock(id, -1);
+            });
+        });
+        document.querySelectorAll('.btn-stock').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                const cambio = parseInt(btn.dataset.cambio);
+                await ajustarStock(id, cambio);
+            });
+        });
+        // Eventos para botones "Agregar al carrito"
+        document.querySelectorAll('.btn-carrito-agregar').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.id;
+                const nombre = btn.dataset.nombre;
+                const precio = parseFloat(btn.dataset.precio);
+                agregarAlCarrito({ id, nombre, precio, cantidad: 1 });
+            });
+        });
+    }
+
+    // --------------------------------------------------------------
+    // Ajustar stock (vender o reponer)
+    // --------------------------------------------------------------
+    async function ajustarStock(id, cambio) {
+        try {
+            const res = await fetch(`${API_URL}/productos/${id}/stock?cambio=${cambio}`, { method: 'PATCH' });
+            if (!res.ok) {
+                const error = await res.json();
+                alert(error.detail || 'Error al ajustar stock');
+                return;
+            }
+            await cargarProductos();
+            await cargarDashboard();
+        } catch (err) {
+            alert('Error de conexión al ajustar stock');
+        }
+    }
+
+    // --------------------------------------------------------------
+    // Carrito de compras
+    // --------------------------------------------------------------
+    function agregarAlCarrito(item) {
+        const existe = carrito.find(p => p.id === item.id);
+        if (existe) {
+            existe.cantidad += item.cantidad || 1;
+        } else {
+            carrito.push({ ...item, cantidad: item.cantidad || 1 });
+        }
+        actualizarCarritoUI();
+    }
+
+    function actualizarCarritoUI() {
+        const total = carrito.reduce((sum, i) => sum + (i.precio * i.cantidad), 0);
+        carritoTotalSpan.textContent = total.toFixed(2);
+        const totalItems = carrito.reduce((sum, i) => sum + i.cantidad, 0);
+        carritoCountSpan.textContent = totalItems;
+
+        if (carrito.length === 0) {
+            carritoItemsDiv.innerHTML = '<p>Carrito vacío</p>';
+        } else {
+            carritoItemsDiv.innerHTML = carrito.map(item => `
+                <div class="carrito-item" data-id="${item.id}">
+                    <div><strong>${escapeHtml(item.nombre)}</strong> - $${item.precio}</div>
+                    <div>
+                        <button class="btn-carrito-cantidad" data-id="${item.id}" data-delta="-1">-</button>
+                        <span style="margin:0 10px;">${item.cantidad}</span>
+                        <button class="btn-carrito-cantidad" data-id="${item.id}" data-delta="1">+</button>
+                        <button class="btn-eliminar-carrito" data-id="${item.id}">🗑️</button>
+                    </div>
+                    <div>$${(item.precio * item.cantidad).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            // Eventos de cantidad
+            document.querySelectorAll('.btn-carrito-cantidad').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.id;
+                    const delta = parseInt(btn.dataset.delta);
+                    modificarCantidadCarrito(id, delta);
+                });
+            });
+            document.querySelectorAll('.btn-eliminar-carrito').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.id;
+                    eliminarDelCarrito(id);
+                });
+            });
+        }
+    }
+
+    function modificarCantidadCarrito(id, delta) {
+        const item = carrito.find(p => p.id === id);
+        if (item) {
+            item.cantidad += delta;
+            if (item.cantidad <= 0) {
+                carrito = carrito.filter(p => p.id !== id);
+            }
+            actualizarCarritoUI();
+        }
+    }
+
+    function eliminarDelCarrito(id) {
+        carrito = carrito.filter(p => p.id !== id);
+        actualizarCarritoUI();
+    }
+
+    // --------------------------------------------------------------
+    // Confirmar venta (enviar carrito al backend)
+    // --------------------------------------------------------------
+    async function confirmarVenta() {
+        if (carrito.length === 0) {
+            alert('Carrito vacío');
+            return;
+        }
+        const items = carrito.map(item => ({ producto_id: item.id, cantidad: item.cantidad }));
+        try {
+            const res = await fetch(`${API_URL}/ventas`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items })
+            });
+            if (!res.ok) {
+                const error = await res.json();
+                alert(error.detail || 'Error al registrar venta');
+                return;
+            }
+            const data = await res.json();
+            alert(`Venta registrada por $${data.venta.total}`);
+            carrito = [];
+            actualizarCarritoUI();
+            carritoPanel.classList.add('hidden');
+            await cargarProductos();
+            await cargarDashboard();
+        } catch (err) {
+            alert('Error de conexión al registrar venta');
+        }
+    }
+
+    // --------------------------------------------------------------
+    // Eventos del carrito (mostrar/ocultar)
+    // --------------------------------------------------------------
+    verCarritoBtn.addEventListener('click', () => {
+        carritoPanel.classList.remove('hidden');
+    });
+    cerrarCarritoBtn.addEventListener('click', () => {
+        carritoPanel.classList.add('hidden');
+    });
+    confirmarVentaBtn.addEventListener('click', confirmarVenta);
+
+    // --------------------------------------------------------------
+    // Búsqueda en tiempo real
+    // --------------------------------------------------------------
+    searchInput.addEventListener('input', (e) => {
+        busquedaTexto = e.target.value;
+        cargarProductos();
+    });
+
+    // --------------------------------------------------------------
+    // Helper: escapar HTML
+    // --------------------------------------------------------------
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // --------------------------------------------------------------
+    // Inicializar
+    // --------------------------------------------------------------
+    cargarProductos();
+    cargarDashboard();
+    setInterval(cargarDashboard, 30000); // actualizar cada 30s
+</script>
+</body>
+</html>

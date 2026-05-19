@@ -1,0 +1,15 @@
+# Ignorar el entorno virtual
+venv/
+Venv/
+ENV/
+
+# Ignorar la caché de Python
+__pycache__/
+*.pyc
+
+# Ignorar dependencias de Node (por si acaso dentro de frontend usas npm)
+**/node_modules/
+
+# Opcional: Ignorar configuraciones de editores
+.vscode/
+.idea/

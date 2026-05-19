@@ -1,0 +1,737 @@
+[
+    {
+        "id": "P001",
+        "nombre": "Coca-Cola 600ml",
+        "precio": 15.5,
+        "stock": 120,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P002",
+        "nombre": "Sabritas Original 45g",
+        "precio": 18.0,
+        "stock": 200,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P003",
+        "nombre": "Gansito Marinela",
+        "precio": 12.0,
+        "stock": 150,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P004",
+        "nombre": "Red Bull 250ml",
+        "precio": 32.0,
+        "stock": 79,
+        "categoria": "Bebidas Energéticas"
+    },
+    {
+        "id": "P005",
+        "nombre": "Marlboro Rojo",
+        "precio": 68.0,
+        "stock": 50,
+        "categoria": "Cigarros"
+    },
+    {
+        "id": "P006",
+        "nombre": "Agua Ciel 1L",
+        "precio": 10.0,
+        "stock": 299,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P007",
+        "nombre": "Doritos Nacho 62g",
+        "precio": 19.5,
+        "stock": 180,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P008",
+        "nombre": "Pepsi 600ml",
+        "precio": 15.0,
+        "stock": 100,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P009",
+        "nombre": "Carlos V",
+        "precio": 9.5,
+        "stock": 220,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P010",
+        "nombre": "Choco Roles",
+        "precio": 13.5,
+        "stock": 140,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P011",
+        "nombre": "Monster Energy 473ml",
+        "precio": 35.0,
+        "stock": 70,
+        "categoria": "Bebidas Energéticas"
+    },
+    {
+        "id": "P012",
+        "nombre": "Ruffles Queso 42g",
+        "precio": 17.0,
+        "stock": 160,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P013",
+        "nombre": "Sprite 600ml",
+        "precio": 15.0,
+        "stock": 110,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P014",
+        "nombre": "Emperador Limón",
+        "precio": 11.0,
+        "stock": 190,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P015",
+        "nombre": "Fanta Naranja 600ml",
+        "precio": 15.0,
+        "stock": 95,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P016",
+        "nombre": "Cheetos Poffs 42g",
+        "precio": 17.5,
+        "stock": 175,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P017",
+        "nombre": "Kit Kat",
+        "precio": 14.0,
+        "stock": 200,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P018",
+        "nombre": "Powerade Mora Azul 500ml",
+        "precio": 18.0,
+        "stock": 85,
+        "categoria": "Bebidas Deportivas"
+    },
+    {
+        "id": "P019",
+        "nombre": "Vive100 Fresa 1L",
+        "precio": 20.0,
+        "stock": 60,
+        "categoria": "Jugos"
+    },
+    {
+        "id": "P020",
+        "nombre": "Chokis",
+        "precio": 10.5,
+        "stock": 210,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P021",
+        "nombre": "Cerveza Corona 355ml",
+        "precio": 22.0,
+        "stock": 120,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P022",
+        "nombre": "Milky Way",
+        "precio": 10.0,
+        "stock": 180,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P023",
+        "nombre": "Takis Fuego 62g",
+        "precio": 20.0,
+        "stock": 250,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P024",
+        "nombre": "Jumex Durazno 1L",
+        "precio": 18.0,
+        "stock": 90,
+        "categoria": "Jugos"
+    },
+    {
+        "id": "P025",
+        "nombre": "Twinkie",
+        "precio": 15.0,
+        "stock": 130,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P026",
+        "nombre": "Cerveza Tecate 355ml",
+        "precio": 20.0,
+        "stock": 110,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P027",
+        "nombre": "Hot Nuts 50g",
+        "precio": 16.0,
+        "stock": 140,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P028",
+        "nombre": "Yogurt Danone 1L",
+        "precio": 28.0,
+        "stock": 45,
+        "categoria": "Lácteos"
+    },
+    {
+        "id": "P029",
+        "nombre": "Snickers",
+        "precio": 13.0,
+        "stock": 195,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P030",
+        "nombre": "Manzanita Sol 600ml",
+        "precio": 15.0,
+        "stock": 75,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P031",
+        "nombre": "Panditas Ricolino",
+        "precio": 8.0,
+        "stock": 260,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P032",
+        "nombre": "Paketaxo 68g",
+        "precio": 21.0,
+        "stock": 130,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P033",
+        "nombre": "Leche Lala 1L",
+        "precio": 24.0,
+        "stock": 80,
+        "categoria": "Lácteos"
+    },
+    {
+        "id": "P034",
+        "nombre": "Trident Menta",
+        "precio": 12.0,
+        "stock": 170,
+        "categoria": "Chicles"
+    },
+    {
+        "id": "P035",
+        "nombre": "Cerveza Victoria 355ml",
+        "precio": 21.0,
+        "stock": 100,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P036",
+        "nombre": "Mazapán De La Rosa",
+        "precio": 6.0,
+        "stock": 300,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P037",
+        "nombre": "Conos Rellenos",
+        "precio": 9.0,
+        "stock": 155,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P038",
+        "nombre": "Gatorade Naranja 500ml",
+        "precio": 19.0,
+        "stock": 95,
+        "categoria": "Bebidas Deportivas"
+    },
+    {
+        "id": "P039",
+        "nombre": "M&M's Chocolate",
+        "precio": 16.0,
+        "stock": 185,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P040",
+        "nombre": "Tostitos Sal 85g",
+        "precio": 24.0,
+        "stock": 120,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P041",
+        "nombre": "Pingüinos Marinela",
+        "precio": 13.0,
+        "stock": 145,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P042",
+        "nombre": "Arizona Green Tea 680ml",
+        "precio": 25.0,
+        "stock": 55,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P043",
+        "nombre": "Halls Menta",
+        "precio": 10.0,
+        "stock": 200,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P044",
+        "nombre": "Churrumais 62g",
+        "precio": 19.0,
+        "stock": 135,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P045",
+        "nombre": "Fresco Kool-Aid Jamaica",
+        "precio": 7.0,
+        "stock": 280,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P046",
+        "nombre": "Principe Chocolate",
+        "precio": 14.0,
+        "stock": 160,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P047",
+        "nombre": "Cerveza Modelo Especial 355ml",
+        "precio": 22.0,
+        "stock": 105,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P048",
+        "nombre": "Kinder Bueno",
+        "precio": 25.0,
+        "stock": 90,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P049",
+        "nombre": "Chips Jalapeño 170g",
+        "precio": 32.0,
+        "stock": 85,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P050",
+        "nombre": "Agua Mineral Peñafiel 600ml",
+        "precio": 12.0,
+        "stock": 139,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P051",
+        "nombre": "Oreo Original",
+        "precio": 18.0,
+        "stock": 210,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P052",
+        "nombre": "Skittles Original",
+        "precio": 14.0,
+        "stock": 175,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P053",
+        "nombre": "Runners Cacahuate 50g",
+        "precio": 15.0,
+        "stock": 125,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P054",
+        "nombre": "Pulparindo",
+        "precio": 7.0,
+        "stock": 320,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P055",
+        "nombre": "Café Nescafé Frappé",
+        "precio": 28.0,
+        "stock": 60,
+        "categoria": "Café"
+    },
+    {
+        "id": "P056",
+        "nombre": "Cerveza Indio 355ml",
+        "precio": 20.0,
+        "stock": 90,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P057",
+        "nombre": "Ferrero Rocher 3 piezas",
+        "precio": 35.0,
+        "stock": 70,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P058",
+        "nombre": "Tostadas Charras 14pz",
+        "precio": 16.0,
+        "stock": 95,
+        "categoria": "Tostadas"
+    },
+    {
+        "id": "P059",
+        "nombre": "Squirt 600ml",
+        "precio": 15.0,
+        "stock": 110,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P060",
+        "nombre": "Pulparindots",
+        "precio": 8.5,
+        "stock": 250,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P061",
+        "nombre": "Crunch",
+        "precio": 11.0,
+        "stock": 190,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P062",
+        "nombre": "Cheetos Flamin Hot 62g",
+        "precio": 19.0,
+        "stock": 165,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P063",
+        "nombre": "Del Valle Naranja 1L",
+        "precio": 22.0,
+        "stock": 75,
+        "categoria": "Jugos"
+    },
+    {
+        "id": "P064",
+        "nombre": "Maruchan Pollo 85g",
+        "precio": 9.5,
+        "stock": 200,
+        "categoria": "Sopas Instantáneas"
+    },
+    {
+        "id": "P065",
+        "nombre": "Cerveza XX Lager 355ml",
+        "precio": 21.0,
+        "stock": 100,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P066",
+        "nombre": "Papas Adobadas 45g",
+        "precio": 18.0,
+        "stock": 155,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P067",
+        "nombre": "Vivaloe Aloe Vera 500ml",
+        "precio": 20.0,
+        "stock": 65,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P068",
+        "nombre": "Canelitas",
+        "precio": 10.0,
+        "stock": 180,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P069",
+        "nombre": "Starburst Original",
+        "precio": 13.0,
+        "stock": 160,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P070",
+        "nombre": "Nutella 350g",
+        "precio": 78.0,
+        "stock": 40,
+        "categoria": "Untables"
+    },
+    {
+        "id": "P071",
+        "nombre": "Pringles Original 124g",
+        "precio": 45.0,
+        "stock": 70,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P072",
+        "nombre": "Té Fuze Tea Limón 600ml",
+        "precio": 17.0,
+        "stock": 85,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P073",
+        "nombre": "Bocadín de Fresa",
+        "precio": 12.0,
+        "stock": 145,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P074",
+        "nombre": "Vero Mango",
+        "precio": 6.5,
+        "stock": 290,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P075",
+        "nombre": "Cerveza Sol 355ml",
+        "precio": 20.0,
+        "stock": 95,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P076",
+        "nombre": "Bubbaloo Menta",
+        "precio": 3.0,
+        "stock": 400,
+        "categoria": "Chicles"
+    },
+    {
+        "id": "P077",
+        "nombre": "Danonino Fresa 4pk",
+        "precio": 32.0,
+        "stock": 50,
+        "categoria": "Lácteos"
+    },
+    {
+        "id": "P078",
+        "nombre": "Lay's Clásicas 170g",
+        "precio": 34.0,
+        "stock": 90,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P079",
+        "nombre": "Clamato 1L",
+        "precio": 26.0,
+        "stock": 60,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P080",
+        "nombre": "Rockaleta",
+        "precio": 9.0,
+        "stock": 220,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P081",
+        "nombre": "Galletas Marías 380g",
+        "precio": 22.0,
+        "stock": 110,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P082",
+        "nombre": "Kinder Sorpresa",
+        "precio": 24.0,
+        "stock": 105,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P083",
+        "nombre": "Michelada Mix 1L",
+        "precio": 35.0,
+        "stock": 45,
+        "categoria": "Mezclas"
+    },
+    {
+        "id": "P084",
+        "nombre": "Nachos Toreados 100g",
+        "precio": 22.0,
+        "stock": 115,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P085",
+        "nombre": "Yakult 7pk",
+        "precio": 28.0,
+        "stock": 70,
+        "categoria": "Lácteos"
+    },
+    {
+        "id": "P086",
+        "nombre": "Duvalín",
+        "precio": 5.0,
+        "stock": 350,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P087",
+        "nombre": "Cerveza Bohemia 355ml",
+        "precio": 23.0,
+        "stock": 80,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P088",
+        "nombre": "Tang Naranja 500g",
+        "precio": 38.0,
+        "stock": 55,
+        "categoria": "Bebidas en Polvo"
+    },
+    {
+        "id": "P089",
+        "nombre": "Arcoiris Chocolate",
+        "precio": 11.5,
+        "stock": 170,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P090",
+        "nombre": "Pelon Pelo Rico",
+        "precio": 8.0,
+        "stock": 240,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P091",
+        "nombre": "Twix",
+        "precio": 13.5,
+        "stock": 185,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P092",
+        "nombre": "Barrita Kellogg's Fresa",
+        "precio": 16.0,
+        "stock": 120,
+        "categoria": "Barras"
+    },
+    {
+        "id": "P093",
+        "nombre": "Jugo Verde Jumex 1L",
+        "precio": 25.0,
+        "stock": 50,
+        "categoria": "Jugos"
+    },
+    {
+        "id": "P094",
+        "nombre": "Cacahuates Japoneses 140g",
+        "precio": 26.0,
+        "stock": 95,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P095",
+        "nombre": "Cerveza Heineken 355ml",
+        "precio": 26.0,
+        "stock": 85,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P096",
+        "nombre": "Polvorón",
+        "precio": 6.0,
+        "stock": 280,
+        "categoria": "Galletas"
+    },
+    {
+        "id": "P097",
+        "nombre": "Lucas Muecas",
+        "precio": 10.0,
+        "stock": 200,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P098",
+        "nombre": "Choco Krispis 490g",
+        "precio": 58.0,
+        "stock": 35,
+        "categoria": "Cereales"
+    },
+    {
+        "id": "P099",
+        "nombre": "Sublime",
+        "precio": 12.0,
+        "stock": 165,
+        "categoria": "Chocolates"
+    },
+    {
+        "id": "P100",
+        "nombre": "Fritos BBQ 57g",
+        "precio": 19.0,
+        "stock": 130,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P101",
+        "nombre": "Agua Bonafont 1.5L",
+        "precio": 14.0,
+        "stock": 179,
+        "categoria": "Bebidas"
+    },
+    {
+        "id": "P102",
+        "nombre": "Chocotorro",
+        "precio": 14.0,
+        "stock": 125,
+        "categoria": "Dulces"
+    },
+    {
+        "id": "P103",
+        "nombre": "Cerveza Stella Artois 355ml",
+        "precio": 28.0,
+        "stock": 65,
+        "categoria": "Cervezas"
+    },
+    {
+        "id": "P104",
+        "nombre": "Rancheritos 62g",
+        "precio": 20.0,
+        "stock": 140,
+        "categoria": "Snacks"
+    },
+    {
+        "id": "P105",
+        "nombre": "Nesquik Chocolate 1L",
+        "precio": 32.0,
+        "stock": 55,
+        "categoria": "Lácteos"
+    }
+]
